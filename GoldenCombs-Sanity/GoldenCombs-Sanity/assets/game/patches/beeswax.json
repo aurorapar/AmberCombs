@@ -1,0 +1,32 @@
+[
+  {
+    "op": "add",
+    "path": "/attributes/barrelMoveToLiquidSlot",
+    "value": true,
+    "file": "game:itemtypes/resource/beeswax.json",
+    "side": "server"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/inContainerTexture",
+    "value": {
+      "base": "fromgoldencombs:block/beehive/beeswax"
+    },
+    "file": "game:itemtypes/resource/beeswax.json",
+    "side": "server"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/inContainerTextureByType",
+    "value": {
+      "linen-waxed-*": {
+        "base": "fromgoldencombs:block/cloth/linen/waxedlinen"
+      },
+      "linen-*": {
+        "base": "block/cloth/linen/{pattern}1"
+      }
+    },
+    "file": "game:blocktypes/cloth/linen.json",
+    "side": "server"
+  }
+]
