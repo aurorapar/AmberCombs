@@ -1,3 +1,26 @@
+1-21-1.9.5
+    - Make the crop boost/pollination handling defensive and null-safe across all three hive implementations (skep, Langstroth, ceramic).
+    - Properly initialize the duration until harvest from the config value.
+    - BEFGCBeehive no longer handles/syncs population-related fields. Instead, just leaves them to BlockEntityBeehive (the vanilla block entity for skeps), to avoid BEFGCBeehive resetting the cool time of BlockEntityBeehive.    
+    - - Minor adjustment on the debug info for this change
+    - Fixed code for particle spawning and a client-server syncing issue that prevented proper particle generation
+    - Skeps were spawning particle twice, by BEFGCBeehive and BlockEntityBeehive. Now BlockEntityBeehive spawns particles only for wild hives, not for skeps, to avoid this duplication.
+    - Increased the particle amount of ceramic hives and Langstoroth hives to balance their appearance with skeps.
+    - Made the particle amount configurable. You can use the hiveParticleAmount value in the client config to increase/decrease amount.
+    - Removes AAAAAAAAAAAAAAAAAAAAA from recipe patch
+    - Localization-related fixes
+    - Added support for translating materials in LangstrothPartCore
+    - Updated LangstrothCore to use localized material names in descriptions
+    - Added translation support for the word "populated" in LangstrothBrood
+    - Added strings for fired clay colors in ClayHiveTop and CeramicBroodPot to enable their translation
+    - Fixed missing block interaction description in CeramicBroodPot
+    - Added Polish translation adjusted to the introduced changes
+    - Added string: game:tabname-fromgoldencombs    
+    - Some objects are still displayed with the English name of the material: item-langstrothbroodtop and item-langstrothside.    
+    - Some objects have the English color: block-ceramicbroodpot and block-hivetop.    
+    - The links in the following manuals do not lead anywhere: block-handbooktext-ceramicbroodpot and block-handbooktitle-hivetop.
+
+
 1-21-1.9.4
 	- Fixed bug accidentally introduced while patching the Langstroth hive.  Oops.
 
