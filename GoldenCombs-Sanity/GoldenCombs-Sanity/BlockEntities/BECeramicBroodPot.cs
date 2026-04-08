@@ -1,6 +1,5 @@
 ﻿using FromGoldenCombs.BlockBehaviors;
 using FromGoldenCombs.Util.Config;
-using FromGoldenCombs.Util.Config;
 using System;
 using System.Text;
 using Vintagestory.API.Client;
@@ -537,24 +536,28 @@ namespace FromGoldenCombs.BlockEntities
 
         private void manageCropBoost(BlockPos cropPos, double distance, ref EnumHandling handling)
         {
+            if (cropcharges < 1 || Api?.World == null || distance >= FGCServerConfig.Current.ceramicCropRange) 
+                return;
 
-            if (cropcharges >= 1 && Api.World.BlockAccessor.GetBlock(cropPos).HasBehavior<PushEventOnCropBreakBehavior>() && distance < FGCServerConfig.Current.ceramicCropRange)
-            {
+            Block cropBlock = Api.World.BlockAccessor.GetBlock(cropPos);
+            if (cropBlock?.Code == null || cropBlock.Code.Domain != "game") 
+                return;
+            if (!cropBlock.HasBehavior<PushEventOnCropBreakBehavior>()) 
+                return;
+            
+            PushEventOnCropBreakBehavior behavior = cropBlock.GetBehavior<PushEventOnCropBreakBehavior>();
+            if (behavior?.validCropStages == null) 
+                return;
+                
+            if (cropBlock is not BlockCrop crop) return;
+            if (Api.World.BlockAccessor.GetBlockEntity(cropPos.DownCopy()) is not BlockEntityFarmland) return;
 
-                if (Api.World.BlockAccessor.GetBlock(cropPos) is BlockCrop crop && Api.World.BlockAccessor.GetBlockEntity(cropPos.DownCopy()) is BlockEntityFarmland farmland)
-                {
+            if (!behavior.validCropStages.Contains<int>(crop.CurrentCropStage)) return;
 
-                    if (Api.World.BlockAccessor.GetBlock(cropPos).GetBehavior<PushEventOnCropBreakBehavior>().validCropStages.Contains<int>(crop.CurrentCropStage))
-                    {
-                        Api.World.BlockAccessor.GetBlock(cropPos).GetBehavior<PushEventOnCropBreakBehavior>().setHandling(EnumHandling.PreventSubsequent);
-                        cropcharges--;
-                    }
-
-                    handling = EnumHandling.PreventSubsequent;
-                }
-                string strin2g = (Api.World.BlockAccessor.GetBlockEntity(this.Pos))?.ToString();
-                MarkDirty();
-            }
+            behavior.setHandling(EnumHandling.PreventSubsequent);
+            cropcharges--;
+            handling = EnumHandling.PreventSubsequent;
+            MarkDirty();
         }
 
 
